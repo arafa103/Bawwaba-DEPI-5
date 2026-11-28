@@ -30,6 +30,10 @@ h1, h2, .font-lora {
   font-family: 'Lora', serif;
 }
 
+
+
+/* util classes */
+
 .navy{
   background-color: var(--navy) !important;
 }

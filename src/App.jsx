@@ -4,7 +4,8 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import ProtectedRoute from './components/ProtectedRoute';
 import CourseDashboard from './pages/admin/CourseDashboard';
 import StudentProfile from './pages/student/StudentProfile';
-import Sidebar from './components/Sidebar';
+// import Sidebar from './components/Sidebar';
+import Login from './pages/auth/Login';
 
 
 function App() {
@@ -12,7 +13,6 @@ function App() {
 
   return (
     <>
-
       {/* Throwaway ranking table for validating services */}
       {/* <table className="table">
         <thead>
@@ -41,9 +41,12 @@ function App() {
       </table> */}
 
 
-      <Sidebar />
+      {/* <Sidebar /> */}
 
       <Routes>
+        {/* Login */}
+        <Route index element={<Login />} />
+        
         {/* Admin routes */}
         <Route element={<ProtectedRoute allowedRole="admin" />}>
           <Route
