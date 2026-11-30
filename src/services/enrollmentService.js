@@ -1,5 +1,5 @@
 import {db} from '../config/firebase.js';
-import {addDoc, collection, doc, getDocs, query, runTransaction, serverTimestamp, where} from 'firebase/firestore';
+import {addDoc, collection, doc, documentId, getDocs, query, runTransaction, serverTimestamp, where} from 'firebase/firestore';
 
 
 const enrollmentsRef = collection(db, "enrollments");
@@ -16,15 +16,14 @@ async function getStudentEnrollments(studentId){
     return enrollmentIds;
 }
 
-console.log(getStudentEnrollments("20250042_cs304"));
 
 
 // getting courses docs
 async function getStudentCourses(studentId){
     // we have the ids now, create query on courses where course is enrolled and return
     const enrollmentIds = await getStudentEnrollments(studentId);
-    const enrolledCoursesQuery = query(enrollmentsRef,
-        where('courseId', 'in', enrollmentIds)
+    const enrolledCoursesQuery = query(coursesRef,
+        where(documentId(), 'in', enrollmentIds)
     );
     const enrolledCoursesSnap = await getDocs(enrolledCoursesQuery);
     const enrolledCourses = enrolledCoursesSnap.docs.map((c) => c.data());

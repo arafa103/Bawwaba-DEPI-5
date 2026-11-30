@@ -33,7 +33,9 @@ h1, h2, .font-lora {
 
 
 /* util classes */
-
+.w-90{
+  width: 90%;
+}
 .navy{
   background-color: var(--navy) !important;
 }
@@ -92,9 +94,23 @@ h1, h2, .font-lora {
 
 
 /* custom styles */
+
+/* weeklyTimeTableGrid */
 .time-table{
   display: grid;
-  width: calc(90vw);
-  height:31.25rem;
-  grid-template-columns: repeat(10, 1fr);
+  width: calc(100% - 2rem);
+  height:33rem;
+  grid-template-columns: repeat(11, 1fr);
+  grid-template-rows: repeat(7, 1fr);
 }
+.grid-cell{
+  background-color: burlywood;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+
+/* start time */
+/* 

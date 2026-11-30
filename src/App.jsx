@@ -12,6 +12,9 @@ import Overview from './pages/student/Overview';
 import Profile from './pages/student/Profile';
 import Analytics from './pages/student/Analytics';
 import AcademicRecord from './pages/student/AcademicRecord';
+import WeeklyTimetableGrid from './components/schedule/WeeklyTimetableGrid';
+import CoursesAndSchedule from './pages/student/CoursesAndSchedule';
+
 
 function DashboardLayout({ children }) {
   return (
@@ -23,8 +26,7 @@ function DashboardLayout({ children }) {
       <MobileBottomNav />
     </div>
   );
-}import WeeklyTimetableGrid from './components/schedule/WeeklyTimetableGrid';
-
+}
 
 function App() {
   const [ranking, setRanking] = useState([]);
@@ -32,20 +34,20 @@ function App() {
   useEffect(() => {
     let active = true;
 
-    async function loadRankings() {
-      try {
-        if (typeof getPublicRankings === 'function') {
-          const data = await getPublicRankings();
-          if (active && Array.isArray(data)) {
-            setRanking(data);
-          }
-        }
-      } catch (err) {
-        console.error('Error loading rankings:', err);
-      }
-    }
+    // async function loadRankings() {
+    //   try {
+    //     if (typeof getPublicRankings === 'function') {
+    //       const data = await getPublicRankings();
+    //       if (active && Array.isArray(data)) {
+    //         setRanking(data);
+    //       }
+    //     }
+    //   } catch (err) {
+    //     console.error('Error loading rankings:', err);
+    //   }
+    // }
 
-    loadRankings();
+    // loadRankings();
     return () => {
       active = false;
     };
@@ -58,6 +60,7 @@ function App() {
         {/* Default & Login */}
         <Route path="/" element={<Navigate to="/login" replace />} />
         <Route index element={<Login />} />
+        {/* <Route index element={<WeeklyTimetableGrid />} /> */}
         <Route path="/login" element={<Login />} />
 
         {/* Admin routes */}
@@ -106,7 +109,14 @@ function App() {
               </DashboardLayout>
             }
           />
-        
+          <Route
+            path="/student/courses"
+            element={
+              <DashboardLayout>
+                <CoursesAndSchedule />
+              </DashboardLayout>
+            }
+          />
           <Route
             path="/student/analytics"
             element={
