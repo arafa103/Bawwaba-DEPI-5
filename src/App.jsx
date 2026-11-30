@@ -6,10 +6,11 @@ import Sidebar from './components/Sidebar';
 import MobileBottomNav from './components/MobileBottomNav';
 import Login from './pages/auth/Login';
 import CourseDashboard from './pages/admin/CourseDashboard';
+import StudentDirectory from './pages/admin/StudentDirectory';
+import StudentDetail from './pages/admin/StudentDetail';
 import Overview from './pages/student/Overview';
 import Profile from './pages/student/Profile';
 import Analytics from './pages/student/Analytics';
-import StudentProfile from './pages/student/StudentProfile';
 import AcademicRecord from './pages/student/AcademicRecord';
 
 function DashboardLayout({ children }) {
@@ -68,6 +69,22 @@ function App() {
               </DashboardLayout>
             }
           />
+          <Route
+            path="/admin/students"
+            element={
+              <DashboardLayout>
+                <StudentDirectory />
+              </DashboardLayout>
+            }
+          />
+          <Route
+            path="/admin/students/:studentId"
+            element={
+              <DashboardLayout>
+                <StudentDetail />
+              </DashboardLayout>
+            }
+          />
         </Route>
 
         {/* Student routes */}
@@ -92,7 +109,7 @@ function App() {
             path="/student/student-profile"
             element={
               <DashboardLayout>
-                <StudentProfile />
+                <Profile />
               </DashboardLayout>
             }
           />
