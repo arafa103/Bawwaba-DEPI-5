@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import  { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { login, getUserContext } from '../services/authService';
-import { useTheme } from '../contexts/ThemeContext';
-import Logo from '../assets/Bawwaba logo.svg';
+import { login, getUserContext } from '../../services/authService';
+import { useTheme } from '../../contexts/ThemeContext';
+import Logo from '../../assets/Bawwaba logo.svg';
 
 function Login() {
   const [identifier, setIdentifier] = useState('');
@@ -25,24 +25,41 @@ function Login() {
         ? identifier.trim()
         : `${identifier.trim()}@bawwaba.edu`;
 
+      console.log('1. Logging in with:', emailToUse);
       const user = await login(emailToUse, password);
-      if (!user) throw new Error('Authentication failed');
+      console.log('2. Auth user:', user?.uid);
 
-      const userProfile = await getUserContext(user.uid);
-      if (!userProfile) {
-        setError('Account profile not found in database. Please contact the Academic Office.');
-        setLoading(false);
-        return;
+      if (!user) {
+        throw new Error('AUTH_FAILED');
       }
 
-      if (userProfile.role === 'admin') {
-        navigate('/admin/courses');
-      } else {
-        navigate('/student/profile');
+      let targetPath = '/student';
+
+      try {
+        const userProfile = await getUserContext(user.uid);
+        console.log('3. Firestore profile:', userProfile);
+        if (userProfile?.role === 'admin') {
+          targetPath = '/admin/courses';
+        }
+      } catch (profileErr) {
+        console.warn('Could not load user profile from Firestore:', profileErr);
       }
+
+      console.log('4. Navigating to:', targetPath);
+      navigate(targetPath, { replace: true });
     } catch (err) {
-      console.error(err);
-      setError('Invalid credentials. Please check your email/ID and password.');
+      console.error('Login error:', err);
+      if (
+        err?.code === 'auth/invalid-credential' ||
+        err?.code === 'auth/wrong-password' ||
+        err?.code === 'auth/user-not-found' ||
+        err?.code === 'auth/invalid-email' ||
+        err?.message === 'AUTH_FAILED'
+      ) {
+        setError('Invalid credentials. Please check your email/ID and password.');
+      } else {
+        setError(err?.message || 'Sign in failed. Please check the console for details.');
+      }
     } finally {
       setLoading(false);
     }

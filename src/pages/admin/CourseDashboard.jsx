@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { listCourses } from '../../services/courseService';
+import Topbar from '../../components/Topbar';
 
 export default function CourseDashboard() {
   const [courses, setCourses] = useState([]);
@@ -85,6 +86,8 @@ export default function CourseDashboard() {
   const overallOccupancy = totalSeats > 0 ? Math.round((totalEnrolled / totalSeats) * 100) : 0;
 
   return (
+    <>
+     <Topbar />
     <div className="container-fluid bg-page text-color min-vh-100 p-4 p-md-5">
       
       {/* Header */}
@@ -275,5 +278,8 @@ export default function CourseDashboard() {
         </div>
       )}
     </div>
+    </>
+    
   );
+  
 }

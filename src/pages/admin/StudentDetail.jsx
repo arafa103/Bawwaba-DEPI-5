@@ -162,7 +162,7 @@ export default function StudentDetail() {
       label: 'Academic year',
       value: student?.year ? `Year ${String(student.year).replace(/\D/g, '') || student.year}` : '-',
     },
-    { label: 'Current term', value: student?.currentTerm || '-' },
+    { label: 'Current term', value: student?.currentTerm || 'Fall 2026' || '-' },
     { label: 'Cumulative GPA', value: gpaFormatted },
     { label: 'Credits earned', value: creditsFormatted },
     { label: 'Academic advisor', value: student?.advisor || '-' },

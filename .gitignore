@@ -1,4 +1,7 @@
+.gitignore
 my_notes.txt
+serviceAccountKey.json   
+.env
 
 # Logs
 logs
@@ -24,8 +27,4 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
-# Firebase & Environment Secrets
-serviceAccountKey.json
-.env
 

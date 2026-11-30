@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { listStudents } from '../../services/studentService';
+import Topbar from '../../components/Topbar';
 
 export default function StudentDirectory() {
   const [students, setStudents] = useState([]);
@@ -108,6 +109,8 @@ export default function StudentDirectory() {
   };
 
   return (
+    <>
+  <Topbar/>
     <div className="container-fluid bg-page text-color min-vh-100 p-4 p-md-5">
       
       {/* Top Breadcrumb & Title */}
@@ -374,5 +377,6 @@ export default function StudentDirectory() {
         </div>
       </div>
     </div>
+    </>
   );
 }
