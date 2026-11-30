@@ -23,7 +23,8 @@ function DashboardLayout({ children }) {
       <MobileBottomNav />
     </div>
   );
-}
+}import WeeklyTimetableGrid from './components/schedule/WeeklyTimetableGrid';
+
 
 function App() {
   const [ranking, setRanking] = useState([]);

@@ -89,3 +89,12 @@ h1, h2, .font-lora {
    color: var(--text) !important;
 }
 
+
+
+/* custom styles */
+.time-table{
+  display: grid;
+  width: calc(90vw);
+  height:31.25rem;
+  grid-template-columns: repeat(10, 1fr);
+}
