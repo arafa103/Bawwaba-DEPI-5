@@ -9,7 +9,6 @@ import CourseDashboard from './pages/admin/CourseDashboard';
 import Overview from './pages/student/Overview';
 import Profile from './pages/student/Profile';
 import Analytics from './pages/student/Analytics';
-import StudentProfile from './pages/student/StudentProfile';
 import AcademicRecord from './pages/student/AcademicRecord';
 
 function DashboardLayout({ children }) {
@@ -92,7 +91,7 @@ function App() {
             path="/student/student-profile"
             element={
               <DashboardLayout>
-                <StudentProfile />
+                <Profile />
               </DashboardLayout>
             }
           />
