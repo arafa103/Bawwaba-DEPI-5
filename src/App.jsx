@@ -106,14 +106,7 @@ function App() {
               </DashboardLayout>
             }
           />
-          <Route
-            path="/student/student-profile"
-            element={
-              <DashboardLayout>
-                <Profile />
-              </DashboardLayout>
-            }
-          />
+        
           <Route
             path="/student/analytics"
             element={
