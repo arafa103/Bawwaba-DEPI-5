@@ -102,12 +102,32 @@ h1, h2, .font-lora {
   height:33rem;
   grid-template-columns: repeat(11, 1fr);
   grid-template-rows: repeat(7, 1fr);
+  
 }
 .grid-cell{
-  background-color: burlywood;
+  /* border: solid var(--blue); */
+}
+
+.time-cell, .day-cell{
+  /* background-color: var(--muted); */
+  /* border: solid var(--blue) .1rem; */
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.time-cell:not(:first-of-type){
+  border-bottom: solid var(--blue) .1rem;
+}
+.day-cell{
+  border-right: solid var(--blue) .1rem;
+}
+
+.course-cell{
+  border-left: solid var(--blue);
+  p{
+    font-size:.8rem;
+  }
 }
 
 
