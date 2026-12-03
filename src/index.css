@@ -104,9 +104,9 @@ h1, h2, .font-lora {
   grid-template-rows: repeat(7, 1fr);
   
 }
-.grid-cell{
-  /* border: solid var(--blue); */
-}
+/* .grid-cell{
+  border: solid var(--blue);
+} */
 
 .time-cell, .day-cell{
   /* background-color: var(--muted); */
