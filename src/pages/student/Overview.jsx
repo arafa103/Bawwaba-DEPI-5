@@ -5,6 +5,7 @@ import { db } from '../../config/firebase';
 import { useAuth } from '../../contexts/AuthContext';
 import { getStudent } from '../../services/studentService';
 import { getCourse } from '../../services/courseService';
+import GpaTrendChart from '../../components/GpaTrendChart';
 import {
   calculateTermGpa,
   getCompletedSemestersCount,
@@ -180,12 +181,7 @@ function Overview() {
             </Link>
           </div>
 
-          <div className="py-5 text-center border rounded my-2 bg-page border-card">
-            <div className="fs-6 mb-2 muted-color">
-              Cumulative GPA: <strong className="text-color">{cumulativeGpa.toFixed(2)}</strong> / 4.00 •
-              Latest ({lastTerm}): <strong className="text-color">{Number(lastTermGpa).toFixed(2)}</strong>
-            </div>
-          </div>
+          <GpaTrendChart results={results} />
         </div>
 
         <div className="card border shadow-sm p-4 rounded-3 bg-card border-card">
