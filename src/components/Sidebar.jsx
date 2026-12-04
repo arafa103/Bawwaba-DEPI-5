@@ -31,7 +31,7 @@ function Sidebar() {
   return (
     <aside
       className="d-none d-lg-flex flex-column justify-content-between flex-shrink-0 p-4 text-white vh-100 sticky-top navy"
-      style={{ width: '250px' }}
+      style={{ width: '14rem' }}
     >
       <div>
         <div className="d-flex mb-4 pb-3 border-bottom border-secondary">

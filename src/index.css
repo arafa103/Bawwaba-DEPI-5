@@ -1,62 +1,90 @@
 :root {
-  --navy: #193151; 
-  --blue: #3D6E9E;  
-  --bg: #fafaf1; 
-  --card: #ffffff; 
-  --dif-card:#193151;
-  --dif-card-color:#fafaf1;
-  --text: #111827; 
-  --muted: #5f6571;  
-  --border: #e5e7eb; 
+  --navy: #193151;
+  --blue: #3D6E9E;
+  --bg: #fafaf1;
+  --card: #ffffff;
+  --dif-card: #193151;
+  --dif-card-color: #fafaf1;
+  --text: #111827;
+  --muted: #5f6571;
+  --border: #e5e7eb;
 }
 
 body.dark {
- --navy:   #0A111D;  
-  --blue:   #3D6E9E;  
-  --bg:     #0E1624;  
-  --card:   #141E2F;  
-  --border: #26334A;  
-  --text:   #E6EBF3;  
-  --muted:  #e7e8ec;
-  --dif-card:#19446e;
-  --dif-card-color:#fafaf1;
+  --navy: #0A111D;
+  --blue: #3D6E9E;
+  --bg: #0E1624;
+  --card: #141E2F;
+  --border: #26334A;
+  --text: #E6EBF3;
+  --muted: #e7e8ec;
+  --dif-card: #19446e;
+  --dif-card-color: #fafaf1;
 }
 
 body {
   font-family: 'Inter', sans-serif;
 }
 
-h1, h2, .font-lora {
+h1,
+h2,
+.font-lora {
   font-family: 'Lora', serif;
 }
 
 
 
 /* util classes */
-.w-90{
-  width: 90%;
-}
-.navy{
-  background-color: var(--navy) !important;
-}
-.active-blue{
-    background-color: var(--blue) !important;
-}
-.color-blue{
-   color : var(--blue) !important ;
+.w-60 {
+  width: 60%;
 }
 
-.text-color{
+.w-90 {
+  width: 90%;
+}
+
+.w-95 {
+  width: 95%;
+}
+
+.fs-sm {
+  font-size: .875rem;
+}
+
+.fs-xs {
+  font-size: .75rem;
+}
+
+.fs-xxs {
+  font-size: .625rem;
+}
+
+.navy {
+  background-color: var(--navy) !important;
+}
+
+.active-blue {
+  background-color: var(--blue) !important;
+}
+
+.color-blue {
+  color: var(--blue) !important;
+}
+
+.text-color {
   color: var(--text) !important;
 }
+
 .muted-color {
-  color : var(--muted) !important ;
+  color: var(--muted) !important;
 }
-.bg-page{
-  background-color:var(--bg) !important ;
+
+.bg-page {
+  background-color: var(--bg) !important;
 }
-.bg-muted{
-  background-color:var(--muted) !important ;
+
+.bg-muted {
+  background-color: var(--muted) !important;
 }
 
 .bg-card {
@@ -66,29 +94,33 @@ h1, h2, .font-lora {
 .border-card {
   border-color: var(--border) !important;
 }
-.bg-dif-card{
-   background-color: var(--dif-card) !important;
+
+.bg-dif-card {
+  background-color: var(--dif-card) !important;
 }
-.dif-card-color{
-  color : var(--dif-card-color) !important ;
+
+.dif-card-color {
+  color: var(--dif-card-color) !important;
 }
-.thead-style thead th{
-  background-color:var(--bg) !important ;
-  color : var(--muted) !important ;
+
+.thead-style thead th {
+  background-color: var(--bg) !important;
+  color: var(--muted) !important;
 }
-.thead-style tbody td{
+
+.thead-style tbody td {
   color: var(--text) !important;
-   background-color: var(--card) !important;
-   border-color: var(--border) !important;
+  background-color: var(--card) !important;
+  border-color: var(--border) !important;
 }
 
-.thead-style tbody td span{
-  color : var(--blue) !important ;
-  font-weight:bold;
+.thead-style tbody td span {
+  color: var(--blue) !important;
+  font-weight: bold;
 }
 
-.thead-style tbody p{
-   color: var(--text) !important;
+.thead-style tbody p {
+  color: var(--text) !important;
 }
 
 
@@ -96,19 +128,22 @@ h1, h2, .font-lora {
 /* custom styles */
 
 /* weeklyTimeTableGrid */
-.time-table{
+.time-table {
   display: grid;
-  width: calc(100% - 2rem);
-  height:33rem;
+  /* min-width: calc(100% - 2rem); */
+  /* min-height:33rem; */
+  aspect-ratio: 16 / 9;
   grid-template-columns: repeat(11, 1fr);
   grid-template-rows: repeat(7, 1fr);
-  
-}
-.grid-cell{
-  /* border: solid var(--blue); */
+
 }
 
-.time-cell, .day-cell{
+/* .grid-cell{
+  border: solid var(--blue);
+} */
+
+.time-cell,
+.day-cell {
   /* background-color: var(--muted); */
   /* border: solid var(--blue) .1rem; */
   display: flex;
@@ -116,21 +151,36 @@ h1, h2, .font-lora {
   align-items: center;
 }
 
-.time-cell:not(:first-of-type){
+.time-cell:not(:first-of-type) {
   border-bottom: solid var(--blue) .1rem;
 }
-.day-cell{
+
+.day-cell {
   border-right: solid var(--blue) .1rem;
 }
 
-.course-cell{
+.time-cell:first-of-type {
+  border-right: solid var(--blue) .1rem;
+  border-bottom: solid var(--blue) .1rem;
+}
+
+.course-cell {
   border-left: solid var(--blue);
-  p{
-    font-size:.8rem;
+
+  p {
+    font-size: .8rem;
   }
 }
 
 
 
-/* start time */
-/* 
+/* enrolled courses */
+.enrolled-courses-panel {
+  .course-card {
+    border-bottom: solid var(--blue) .1rem;
+    .top-row {
+      margin-bottom: -.8rem;
+    }
+
+  }
+}

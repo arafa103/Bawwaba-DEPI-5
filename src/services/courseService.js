@@ -13,8 +13,8 @@ async function getCourse(courseId){
 
 async function listCourses(filters){
     const constraints = [];
-    for(let filter in filters){
-        constraints.push(where(filter, "==", filters[filter]));
+    for(let filter of filters){
+        constraints.push(where(filter.field, filter.operator, filter.value));
     }
     const coursesQuery = query(coursesRef, ...constraints);
     const coursesSnap = await getDocs(coursesQuery);
