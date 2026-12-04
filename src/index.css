@@ -33,8 +33,20 @@ h1, h2, .font-lora {
 
 
 /* util classes */
+.w-60{
+  width: 60%;
+}
 .w-90{
   width: 90%;
+}
+.w-95{
+  width: 95%;
+}
+.fs-sm{
+  font-size: .875rem;
+}
+.fs-xs{
+  font-size: .75rem;
 }
 .navy{
   background-color: var(--navy) !important;
@@ -98,8 +110,9 @@ h1, h2, .font-lora {
 /* weeklyTimeTableGrid */
 .time-table{
   display: grid;
-  width: calc(100% - 2rem);
-  height:33rem;
+  /* min-width: calc(100% - 2rem); */
+  /* min-height:33rem; */
+  aspect-ratio: 16 / 9;
   grid-template-columns: repeat(11, 1fr);
   grid-template-rows: repeat(7, 1fr);
   
@@ -121,6 +134,10 @@ h1, h2, .font-lora {
 }
 .day-cell{
   border-right: solid var(--blue) .1rem;
+}
+.time-cell:first-of-type{
+  border-right: solid var(--blue) .1rem;
+  border-bottom: solid var(--blue) .1rem;
 }
 
 .course-cell{

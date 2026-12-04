@@ -8,8 +8,8 @@ function CoursesAndSchedule() {
             <Topbar />
             <div className="body bg-page">
                 <section className="enrolled-section">
-                    <div className="w-90 mx-auto py-4">
-                        <div className="py-4 px-3 rounded bg-white shadow-sm w-100">
+                    <div className="w-95 mx-auto py-4">
+                        <div className="py-4 px-3 rounded bg-white shadow-sm w-75">
                             <h3 className="font-lora mb-4">Weekly Schedule</h3>
                             <WeeklyTimetableGrid />
                         </div>
