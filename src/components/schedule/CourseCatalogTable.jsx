@@ -26,8 +26,8 @@ function CourseCatalogTable() {
     async function fetchOpenCourses(id) {
         if (student) {
             const enrollments = await getStudentEnrollments(id)
-            console.log(`enrollments:`)
-            console.log(enrollments)
+            // console.log(`enrollments:`)
+            // console.log(enrollments)
             try {
                 const courses = await listCourses([])
                 // console.log(`fetched courses: ${courses}`)
@@ -37,9 +37,9 @@ function CourseCatalogTable() {
                     c.status == 'Open' &&
                     !enrollments.includes(c.id)
                 ))
-                console.log(`filtered:`)
+                // console.log(`filtered:`)
                 setOpenCourses(filteredCourses)
-                console.log(filteredCourses)
+                // console.log(filteredCourses)
             } catch (err) {
                 console.log(err)
             }
@@ -48,12 +48,15 @@ function CourseCatalogTable() {
 
     async function onEnrollHandle(courseId, e) {
         try {
+            // event.currentTarget.textContent = `enrolling`
             const course = await enrollInCourse(studentId, courseId)
             console.log(`enrolled in ${courseId} succesfully`)
-            e.target.innerHtml = `enrolled`
+            // event.currentTarget.textContent = `enrolled`
+            // event.currentTarget.disabled = true
         }
         catch (err) {
             console.log(err)
+            event.currentTarget.textContent = `enroll`
         }
     }
 
@@ -83,7 +86,7 @@ function CourseCatalogTable() {
                     {openCourses?.length ?
                         <tbody>
                             {openCourses.map((c) => (
-                                <tr>
+                                <tr key={c.id}>
                                     <td className='fw-medium'>
                                         <p className='mb-1 fs-sm color-blue'>{c.code}</p>
                                         <p className='mt-0'>{c.title}</p>

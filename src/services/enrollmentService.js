@@ -54,6 +54,7 @@ async function dropCourse(studentId, courseId){
     // delete enrollment, decremnt enrolled in course
     runTransaction(db, async (transaction) =>{
         const courseRef = doc(coursesRef, courseId);
+        const course = (await transaction.get(courseRef)).data()
         const enrollmentRef = doc(enrollmentsRef, `${studentId}_${courseId}`);
         await transaction.delete(enrollmentRef);
         await transaction.update(courseRef, "enrolled", course.enrolled - 1);
