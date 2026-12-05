@@ -24,9 +24,15 @@ function Topbar() {
     let active = true;
 
     async function loadTopbarStudent() {
-      if (authLoading) return; 
+      if (authLoading) return;
+
+      if (role === 'admin' || !studentId) {
+        if (active) setStudent(null);
+        return;
+      }
+
       try {
-        const data = await getStudent(studentId);
+        const data = await getStudent(String(studentId));
         if (active) setStudent(data);
       } catch (err) {
         console.error('Error loading topbar student:', err);
@@ -37,20 +43,21 @@ function Topbar() {
     return () => {
       active = false;
     };
-  }, [authLoading, studentId]);
+  }, [authLoading, role, studentId]);
 
   const displayName =
-    student?.name ||
+    (role === 'admin' ? null : student?.name) ||
     user?.displayName ||
     user?.email?.split('@')[0] ||
-    'Student';
+    (role === 'admin' ? 'Admin' : 'Student');
 
-  const activeId = student?.studentId || studentId || '';
-  const subLabel = activeId
-    ? `Student - ${activeId}`
-    : role === 'admin'
-    ? 'Administrator'
-    : 'Student account';
+  const activeId = role === 'admin' ? '' : student?.studentId || studentId || '';
+  const subLabel =
+    role === 'admin'
+      ? 'Administrator'
+      : activeId
+      ? `Student - ${activeId}`
+      : 'Student account';
 
   const handleLogout = async () => {
     try {
@@ -84,7 +91,6 @@ function Topbar() {
             <i className="bi bi-moon-fill fs-5 text-color"></i>
           )}
         </button>
-
 
         <div className="position-relative">
           <button
