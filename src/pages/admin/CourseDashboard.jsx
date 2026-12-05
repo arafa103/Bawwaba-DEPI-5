@@ -43,7 +43,7 @@ export default function CourseDashboard() {
   const fetchCourses = async () => {
     try {
       setLoading(true);
-      const data = await listCourses({});
+      const data = await listCourses([]);
       setCourses(data);
     } catch (err) {
       console.error('Error fetching courses:', err);
